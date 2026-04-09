@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elisangela Cembrani · Nutricionista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sage:       #7a9e7e;
+      --sage-light: #a8c5ac;
+      --cream:      #faf6ef;
+      --warm:       #f0e8d8;
+      --brown:      #5c4a35;
+      --brown-light:#8a7060;
+      --text:       #2e2419;
+      --text-soft:  #6b5a4a;
+      --white:      #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    * { cursor: none; }
+    #cursor {
+      width: 10px; height: 10px;
+      background: var(--sage);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      transition: transform .15s ease, background .2s;
+      z-index: 9999;
+      mix-blend-mode: multiply;
+    }
+    #cursor.grow { transform: scale(4); background: var(--sage-light); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4vw;
+      background: rgba(250,246,239,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(122,158,126,.15);
+      transition: padding .3s;
+    }
+    nav.scrolled { padding: 1rem 4vw; }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--sage); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--sage);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--sage);
+      color: var(--white) !important;
+      padding: .5rem 1.4rem;
+      border-radius: 50px;
+      transition: background .3s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--brown) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--brown);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--brown);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--sage); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 10rem 4vw 6rem 8vw;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--brown);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp .8s .4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp .8s .6s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .8s .8s forwards;
+    }
+    .btn-primary {
+      background: var(--sage);
+      color: var(--white);
+      text-decoration: none;
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      box-shadow: 0 4px 20px rgba(122,158,126,.35);
+    }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(92,74,53,.3); }
+    .btn-outline {
+      border: 1.5px solid var(--sage);
+      color: var(--sage);
+      text-decoration: none;
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: all .3s;
+    }
+    .btn-outline:hover { background: var(--sage); color: var(--white); }
+
+    .hero-right {
+      position: relative;
+      background: var(--warm);
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, var(--sage-light) 0%, var(--warm) 65%);
+      opacity: .55;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(var(--sage-light) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: .18;
+    }
+    .hero-img-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 0;
+    }
+    .hero-avatar-svg {
+      width: 72%;
+      max-width: 440px;
+      opacity: 0;
+      animation: fadeUp 1s .5s forwards;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 10%; left: -2rem;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: 0 8px 32px rgba(92,74,53,.12);
+      display: flex; align-items: center; gap: .9rem;
+      opacity: 0;
+      animation: fadeLeft 1s 1s forwards;
+    }
+    .badge-icon { font-size: 1.8rem; }
+    .badge-text { font-size: .78rem; color: var(--text-soft); }
+    .badge-text strong { display: block; font-size: .95rem; color: var(--brown); font-weight: 500; }
+    .hero-stats {
+      position: absolute;
+      top: 12%; right: 8%;
+      display: flex; flex-direction: column; gap: .8rem;
+      opacity: 0;
+      animation: fadeRight 1s 1.2s forwards;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      padding: .55rem 1.1rem;
+      font-size: .78rem;
+      color: var(--brown);
+      font-weight: 500;
+      box-shadow: 0 3px 12px rgba(92,74,53,.1);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .stat-pill span { color: var(--sage); font-size: 1rem; }
+
+    /* ── SOBRE ── */
+    #sobre {
+      padding: 8rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .sobre-visual { position: relative; }
+    .sobre-card {
+      background: var(--warm);
+      border-radius: 24px;
+      padding: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12rem;
+      color: var(--sage);
+      opacity: .12;
+      position: absolute;
+      top: -2rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .sobre-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--brown);
+      position: relative; z-index: 1;
+    }
+    .sobre-author {
+      margin-top: 1.5rem;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+    }
+    .sobre-deco {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--sage);
+      opacity: .12;
+    }
+    .chips {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin-top: 2rem;
+    }
+    .chip {
+      background: rgba(122,158,126,.12);
+      color: var(--sage);
+      border: 1px solid rgba(122,158,126,.3);
+      border-radius: 50px;
+      padding: .38rem 1rem;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+    }
+    .sobre-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .sobre-text h2 em { font-style: italic; color: var(--sage); }
+    .sobre-text p {
+      color: var(--text-soft);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .creds {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .cred {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.2rem;
+      border-left: 3px solid var(--sage);
+    }
+    .cred-title { font-size: .8rem; font-weight: 500; color: var(--brown); margin-bottom: .3rem; }
+    .cred-sub { font-size: .75rem; color: var(--text-soft); }
+
+    /* ── SERVIÇOS ── */
+    #servicos {
+      padding: 8rem 8vw;
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+    }
+    #servicos::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sage-light), transparent);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 2.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      border: 1px solid rgba(122,158,126,.1);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(92,74,53,.1); }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage), var(--sage-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1.3rem;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: .8rem;
+    }
+    .service-card p {
+      font-size: .88rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── PROCESSO ── */
+    #processo {
+      padding: 8rem 8vw;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem; left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--sage-light), var(--sage), var(--sage-light));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 5rem; height: 5rem;
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--sage);
+      font-weight: 600;
+      transition: all .3s;
+    }
+    .step:hover .step-num { background: var(--sage); color: var(--white); }
+    .step h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: .6rem;
+    }
+    .step p { font-size: .82rem; color: var(--text-soft); line-height: 1.6; font-weight: 300; }
+
+    /* ── CONTATO ── */
+    #contato {
+      padding: 8rem 8vw;
+      background: var(--warm);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .contato-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .contato-info h2 em { font-style: italic; color: var(--sage); }
+    .contato-info p {
+      color: var(--text-soft);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(122,158,126,.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text { font-size: .9rem; color: var(--text-soft); font-weight: 300; }
+    .contact-item-text strong { display: block; color: var(--brown); font-weight: 500; }
+    .contact-item a { color: var(--sage); text-decoration: none; font-weight: 400; }
+    .contact-item a:hover { text-decoration: underline; }
+    .social-row { display: flex; gap: .8rem; margin-top: 2rem; }
+    .social-btn {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid rgba(122,158,126,.3);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 1.15rem;
+      color: var(--brown);
+      transition: all .3s;
+    }
+    .social-btn:hover { background: var(--sage); border-color: var(--sage); color: var(--white); transform: translateY(-3px); }
+
+    /* FORM */
+    .contato-form {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 12px 40px rgba(92,74,53,.08);
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--brown);
+      margin-bottom: .5rem;
+    }
+    .form-sub { font-size: .85rem; color: var(--text-soft); margin-bottom: 2rem; font-weight: 300; }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--cream);
+      border: 1.5px solid rgba(122,158,126,.2);
+      border-radius: 12px;
+      padding: .85rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .3s, box-shadow .3s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(122,158,126,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-form {
+      width: 100%;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: background .3s, transform .2s;
+      box-shadow: 0 4px 20px rgba(122,158,126,.35);
+    }
+    .btn-form:hover { background: var(--brown); transform: translateY(-2px); }
+    .btn-form:active { transform: translateY(0); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success .check { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--brown);
+      margin-bottom: .5rem;
+    }
+    .form-success p { color: var(--text-soft); font-size: .9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,.6);
+      padding: 3rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      font-weight: 400;
+    }
+    .footer-logo span { color: var(--sage-light); font-style: italic; }
+    footer p { font-size: .8rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .8rem; transition: color .3s; }
+    .footer-links a:hover { color: var(--sage-light); }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-line {
+      position: fixed; top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage), var(--sage-light));
+      z-index: 200;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 8rem 6vw 4rem; text-align: center; }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-btns { justify-content: center; }
+      .hero-right { height: 55vw; min-height: 280px; }
+      .hero-badge { left: 1rem; bottom: 6%; }
+      #sobre { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 6vw; }
+      #contato { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 6vw; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .steps::before { display: none; }
+      #servicos, #processo { padding: 5rem 6vw; }
+      .creds { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contato-form { padding: 2rem 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Elisangela <span>Cembrani</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar consulta</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" class="mm-link">Sobre</a>
+  <a href="#servicos" class="mm-link">Serviços</a>
+  <a href="#processo" class="mm-link">Processo</a>
+  <a href="#contato" class="mm-link">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">✦ Nutricionista Clínica &amp; Esportiva</p>
+    <h1 class="hero-title">
+      Nutrição que<br>
+      <em>transforma</em><br>
+      vidas
+    </h1>
+    <p class="hero-sub">
+      Cuidado individualizado, ciência e escuta ativa para guiar você em direção ao seu melhor equilíbrio — de dentro para fora.
+    </p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-primary">Agendar consulta</a>
+      <a href="#sobre" class="btn-outline">Conhecer mais</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-blob"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-img-wrap">
+      <!-- Ilustração botânica sofisticada -->
+      <svg class="hero-avatar-svg" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Fundo: círculo grande suave -->
+        <circle cx="200" cy="270" r="195" fill="#e8f0e8" opacity=".55"/>
+        <circle cx="200" cy="270" r="155" fill="#d4e8d4" opacity=".35"/>
+
+        <!-- Prato principal centralizado -->
+        <ellipse cx="200" cy="340" rx="115" ry="18" fill="#c9dfc9" opacity=".5"/>
+        <ellipse cx="200" cy="330" rx="115" ry="22" fill="#fff" opacity=".9"/>
+        <ellipse cx="200" cy="325" rx="100" ry="18" fill="#faf6ef"/>
+        <!-- Borda do prato -->
+        <ellipse cx="200" cy="325" rx="100" ry="18" fill="none" stroke="#a8c5ac" stroke-width="1.5"/>
+        <ellipse cx="200" cy="325" rx="115" ry="22" fill="none" stroke="#c9dfc9" stroke-width="1.5"/>
+
+        <!-- Alimentos no prato -->
+        <!-- Folha de salada esquerda -->
+        <path d="M140 320 Q128 300 142 290 Q158 280 162 300 Q152 300 140 320Z" fill="#7a9e7e"/>
+        <path d="M140 320 Q152 300 162 300" stroke="#5c8060" stroke-width="1" fill="none"/>
+        <path d="M150 315 Q138 295 148 285 Q162 278 164 296 Q156 297 150 315Z" fill="#a8c5ac" opacity=".7"/>
+
+        <!-- Tomate -->
+        <circle cx="188" cy="308" r="14" fill="#e07060"/>
+        <path d="M184 295 Q188 290 192 295" stroke="#5c8060" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <line x1="188" y1="290" x2="188" y2="295" stroke="#5c8060" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Brócolis -->
+        <circle cx="215" cy="305" r="9" fill="#5c8060"/>
+        <circle cx="225" cy="302" r="8" fill="#6a9060"/>
+        <circle cx="220" cy="296" r="7" fill="#7a9e7e"/>
+        <rect x="218" y="313" width="4" height="8" rx="2" fill="#5c8060"/>
+
+        <!-- Abacate metade -->
+        <path d="M245 320 Q238 300 248 290 Q260 282 264 300 Q258 300 245 320Z" fill="#7a9e7e"/>
+        <path d="M248 318 Q242 302 250 294 Q260 287 263 302 Q257 303 248 318Z" fill="#a8c5ac"/>
+        <ellipse cx="254" cy="307" rx="5" ry="7" fill="#c9a060"/>
+
+        <!-- Limão / laranja fatiada -->
+        <circle cx="165" cy="318" r="11" fill="#e8d060"/>
+        <circle cx="165" cy="318" r="8" fill="#f0dc80" opacity=".7"/>
+        <line x1="165" y1="310" x2="165" y2="326" stroke="#c8a820" stroke-width=".8"/>
+        <line x1="157" y1="318" x2="173" y2="318" stroke="#c8a820" stroke-width=".8"/>
+        <line x1="159" y1="312" x2="171" y2="324" stroke="#c8a820" stroke-width=".8"/>
+        <line x1="171" y1="312" x2="159" y2="324" stroke="#c8a820" stroke-width=".8"/>
+
+        <!-- Haste grande esquerda -->
+        <path d="M80 490 Q82 420 95 370 Q105 330 115 310" stroke="#7a9e7e" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Folhas na haste esquerda -->
+        <path d="M95 420 Q72 405 68 385 Q66 365 88 368 Q88 390 95 420Z" fill="#7a9e7e"/>
+        <path d="M95 420 Q88 390 88 368" stroke="#5c8060" stroke-width="1" fill="none"/>
+        <path d="M100 375 Q118 358 122 338 Q124 320 104 326 Q102 346 100 375Z" fill="#a8c5ac"/>
+        <path d="M100 375 Q102 346 104 326" stroke="#7a9e7e" stroke-width="1" fill="none"/>
+
+        <!-- Haste grande direita -->
+        <path d="M320 490 Q318 420 305 370 Q295 330 285 310" stroke="#7a9e7e" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Folhas na haste direita -->
+        <path d="M305 415 Q328 400 332 380 Q334 360 312 363 Q312 385 305 415Z" fill="#7a9e7e"/>
+        <path d="M305 415 Q312 385 312 363" stroke="#5c8060" stroke-width="1" fill="none"/>
+        <path d="M300 370 Q282 353 278 333 Q276 315 296 321 Q298 341 300 370Z" fill="#a8c5ac"/>
+        <path d="M300 370 Q298 341 296 321" stroke="#7a9e7e" stroke-width="1" fill="none"/>
+
+        <!-- Haste central alta -->
+        <path d="M200 490 Q200 430 200 360" stroke="#a8c5ac" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Flor/erva topo central -->
+        <circle cx="200" cy="200" r="28" fill="#f0e8d8" opacity=".8"/>
+        <!-- Pétalas -->
+        <ellipse cx="200" cy="172" rx="10" ry="16" fill="#e8d4b8" opacity=".9"/>
+        <ellipse cx="200" cy="228" rx="10" ry="16" fill="#e8d4b8" opacity=".9"/>
+        <ellipse cx="172" cy="200" rx="16" ry="10" fill="#e8d4b8" opacity=".9"/>
+        <ellipse cx="228" cy="200" rx="16" ry="10" fill="#e8d4b8" opacity=".9"/>
+        <ellipse cx="180" cy="180" rx="10" ry="16" fill="#d4c4a0" opacity=".7" transform="rotate(-45 180 180)"/>
+        <ellipse cx="220" cy="180" rx="10" ry="16" fill="#d4c4a0" opacity=".7" transform="rotate(45 220 180)"/>
+        <ellipse cx="180" cy="220" rx="10" ry="16" fill="#d4c4a0" opacity=".7" transform="rotate(45 180 220)"/>
+        <ellipse cx="220" cy="220" rx="10" ry="16" fill="#d4c4a0" opacity=".7" transform="rotate(-45 220 220)"/>
+        <!-- Centro da flor -->
+        <circle cx="200" cy="200" r="18" fill="#c9a060"/>
+        <circle cx="200" cy="200" r="12" fill="#d4b070"/>
+        <!-- Textura centro -->
+        <circle cx="196" cy="196" r="2" fill="#b08840" opacity=".5"/>
+        <circle cx="204" cy="196" r="2" fill="#b08840" opacity=".5"/>
+        <circle cx="200" cy="204" r="2" fill="#b08840" opacity=".5"/>
+        <circle cx="196" cy="204" r="2" fill="#b08840" opacity=".4"/>
+        <circle cx="204" cy="204" r="2" fill="#b08840" opacity=".4"/>
+
+        <!-- Folhas laterais da flor -->
+        <path d="M172 200 Q148 182 150 162 Q154 142 172 155 Q168 175 172 200Z" fill="#7a9e7e"/>
+        <path d="M172 200 Q168 175 172 155" stroke="#5c8060" stroke-width="1" fill="none"/>
+        <path d="M228 200 Q252 182 250 162 Q246 142 228 155 Q232 175 228 200Z" fill="#7a9e7e"/>
+        <path d="M228 200 Q232 175 228 155" stroke="#5c8060" stroke-width="1" fill="none"/>
+
+        <!-- Pequenas folhas flutuantes decorativas -->
+        <path d="M60 220 Q48 205 55 194 Q66 184 70 198 Q64 200 60 220Z" fill="#a8c5ac" opacity=".7"/>
+        <path d="M340 240 Q352 225 345 214 Q334 204 330 218 Q336 220 340 240Z" fill="#a8c5ac" opacity=".7"/>
+        <path d="M55 290 Q42 278 50 266 Q62 256 64 270 Q58 273 55 290Z" fill="#7a9e7e" opacity=".5"/>
+        <path d="M345 280 Q358 268 350 256 Q338 246 336 260 Q342 263 345 280Z" fill="#7a9e7e" opacity=".5"/>
+
+        <!-- Pontos decorativos -->
+        <circle cx="120" cy="180" r="3.5" fill="#c9b89a" opacity=".6"/>
+        <circle cx="280" cy="175" r="3.5" fill="#c9b89a" opacity=".6"/>
+        <circle cx="100" cy="260" r="2.5" fill="#a8c5ac" opacity=".5"/>
+        <circle cx="300" cy="255" r="2.5" fill="#a8c5ac" opacity=".5"/>
+        <circle cx="145" cy="145" r="2" fill="#7a9e7e" opacity=".4"/>
+        <circle cx="255" cy="140" r="2" fill="#7a9e7e" opacity=".4"/>
+
+        <!-- Sombra do prato -->
+        <ellipse cx="200" cy="348" rx="108" ry="12" fill="rgba(92,74,53,.08)"/>
+      </svg>
+    </div>
+
+    <div class="hero-badge">
+      <div class="badge-icon">🏅</div>
+      <div class="badge-text">
+        <strong>+10 anos</strong>
+        de experiência clínica
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill"><span>🌿</span> Atendimento humanizado</div>
+      <div class="stat-pill"><span>📊</span> Protocolos personalizados</div>
+      <div class="stat-pill"><span>💚</span> Bem-estar integral</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual reveal">
+    <div class="sobre-card">
+      <p class="sobre-quote">"Alimentar-se bem não é seguir uma dieta — é criar uma relação saudável e duradoura com o seu corpo."</p>
+      <p class="sobre-author">— Elisangela Cembrani</p>
+      <div class="chips">
+        <span class="chip">CRN Registrada</span>
+        <span class="chip">Nutrição Clínica</span>
+        <span class="chip">Nutrição Esportiva</span>
+        <span class="chip">Emagrecimento</span>
+        <span class="chip">Saúde da Mulher</span>
+      </div>
+      <div class="sobre-deco"></div>
+    </div>
+  </div>
+
+  <div class="sobre-text reveal">
+    <h2>Sobre <em>mim</em></h2>
+    <p>
+      Sou Elisangela Cembrani, nutricionista apaixonada por ajudar pessoas a alcançarem saúde real — aquela que vai além do número na balança e abraça o bem-estar físico e emocional.
+    </p>
+    <p>
+      Com uma abordagem individualizada e baseada em evidências, desenvolvo planos alimentares que se encaixam na sua rotina, respeitam suas preferências e objetivos de vida.
+    </p>
+    <p>
+      Meu diferencial está na escuta ativa: cada consulta é um espaço de acolhimento, onde traçamos juntos o melhor caminho para a sua saúde.
+    </p>
+    <div class="creds">
+      <div class="cred">
+        <div class="cred-title">Graduação</div>
+        <div class="cred-sub">Nutrição — Bacharelado</div>
+      </div>
+      <div class="cred">
+        <div class="cred-title">Especialização</div>
+        <div class="cred-sub">Nutrição Clínica e Esportiva</div>
+      </div>
+      <div class="cred">
+        <div class="cred-title">Atendimento</div>
+        <div class="cred-sub">Presencial &amp; Online</div>
+      </div>
+      <div class="cred">
+        <div class="cred-title">Público</div>
+        <div class="cred-sub">Adultos, mulheres e atletas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header reveal">
+    <p class="section-label">O que ofereço</p>
+    <h2 class="section-title">Serviços <em>especializados</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🥗</span>
+      <h3>Consulta Nutricional</h3>
+      <p>Avaliação completa do seu estado nutricional, anamnese alimentar e elaboração de plano alimentar 100% personalizado para suas metas e rotina.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🏃</span>
+      <h3>Nutrição Esportiva</h3>
+      <p>Estratégias nutricionais para potencializar seu desempenho, acelerar a recuperação muscular e otimizar composição corporal.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">⚖️</span>
+      <h3>Emagrecimento Saudável</h3>
+      <p>Perda de peso sustentável com reeducação alimentar — sem dietas restritivas, sem sofrimento. Resultados reais e duradouros.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌸</span>
+      <h3>Saúde da Mulher</h3>
+      <p>Nutrição focada nas especificidades femininas: TPM, menopausa, gestação, amamentação e saúde hormonal.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🩺</span>
+      <h3>Nutrição Clínica</h3>
+      <p>Suporte nutricional para condições como diabetes, hipertensão, dislipidemia, síndrome metabólica e doenças gastrointestinais.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">💻</span>
+      <h3>Consulta Online</h3>
+      <p>Atendimento à distância com a mesma qualidade e atenção. Praticidade para você cuidar da saúde de onde estiver.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-header reveal">
+    <p class="section-label">Como funciona</p>
+    <h2 class="section-title">Seu caminho para a <em>saúde</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Primeiro Contato</h4>
+      <p>Envie uma mensagem ou preencha o formulário. Vamos marcar seu horário de forma rápida e fácil.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4>Avaliação Completa</h4>
+      <p>Análise do histórico de saúde, hábitos alimentares, exames e composição corporal.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4>Plano Personalizado</h4>
+      <p>Recebe um plano alimentar feito sob medida, com orientações práticas para o dia a dia.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4>Acompanhamento</h4>
+      <p>Retornos regulares para ajustes e suporte contínuo até atingir seus objetivos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-info reveal">
+    <h2>Vamos começar <em>juntas</em>?</h2>
+    <p>
+      Dê o primeiro passo em direção a uma vida mais saudável. Entre em contato por WhatsApp, redes sociais ou preencha o formulário ao lado.
+    </p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-text">
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/5541999342411" target="_blank">(41) 99934-2411</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📸</div>
+        <div class="contact-item-text">
+          <strong>Instagram</strong>
+          <a href="https://www.instagram.com/elisangelacembrani/" target="_blank">@elisangelacembrani</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Localização</strong>
+          Atendimento presencial e online
+        </div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://www.instagram.com/elisangelacembrani/" target="_blank" class="social-btn" aria-label="Instagram" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/5541999342411" target="_blank" class="social-btn" aria-label="WhatsApp" title="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+      </a>
+      <a href="tel:+5541999342411" class="social-btn" aria-label="Telefone" title="Ligar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.71a16 16 0 0 0 6.29 6.29l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="contato-form reveal" id="formCard">
+    <div id="formContent">
+      <h3 class="form-title">Agende sua consulta</h3>
+      <p class="form-sub">Preencha e entraremos em contato em breve ✨</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="nome" placeholder="Seu nome" />
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" id="tel" placeholder="(xx) 9xxxx-xxxx" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Serviço de interesse</label>
+        <select id="servico">
+          <option value="" disabled selected>Selecione um serviço</option>
+          <option>Consulta Nutricional</option>
+          <option>Nutrição Esportiva</option>
+          <option>Emagrecimento Saudável</option>
+          <option>Saúde da Mulher</option>
+          <option>Nutrição Clínica</option>
+          <option>Consulta Online</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea id="msg" placeholder="Conte um pouco sobre seus objetivos…"></textarea>
+      </div>
+      <button class="btn-form" id="submitBtn" onclick="submitForm()">Enviar mensagem →</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="check">🌿</div>
+      <h3>Mensagem enviada!</h3>
+      <p>Obrigada pelo contato! Em breve a Elisangela retornará para você.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elisangela <span>Cembrani</span></div>
+  <p>© 2025 · Nutricionista. Todos os direitos reservados.</p>
+  <div class="footer-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+    <a href="https://www.instagram.com/elisangelacembrani/" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 5 + 'px';
+    cursor.style.top  = e.clientY - 5 + 'px';
+  });
+  document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+
+  // SCROLL LINE
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    document.getElementById('scrollLine').style.transform = `scaleX(${pct})`;
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // HAMBURGER
+  const burger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mm-link').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // FORM
+  function submitForm() {
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const servico = document.getElementById('servico').value;
+    if (!nome || !email || !servico) {
+      alert('Por favor, preencha nome, e-mail e serviço de interesse.');
+      return;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Enviando…';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+
+      // WhatsApp redirect
+      const msg = `Olá Elisangela! Sou ${nome} e tenho interesse em: ${servico}. ${document.getElementById('msg').value}`;
+      window.open(`https://wa.me/5541999342411?text=${encodeURIComponent(msg)}`, '_blank');
+    }, 1200);
+  }
+
+  // TEL MASK
+  document.getElementById('tel').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length > 11) v = v.slice(0,11);
+    if (v.length > 7) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    this.value = v;
+  });
+</script>
+</body>
+</html>
